@@ -1,0 +1,288 @@
+==================================================
+COMPONENTE 1: Botão Primário (Solid)
+==================================================
+Nome do componente: Botão Primário
+Descrição do componente: Botão de ação principal, com preenchimento sólido em azul. Ideal para submissões de formulários e chamadas de ação primárias (CTAs).
+
+--- VARIANTE 1: Default ---
+Nome da variante: Default
+Descrição da variante: Estado padrão do botão preenchido com a cor de destaque da marca.
+
+[HTML]
+<button class="belier-btn-primary">
+  Text Button
+</button>
+
+[CSS]
+.belier-btn-primary {
+  background-color: #0284c7;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.belier-btn-primary:hover {
+  background-color: #0369a1;
+}
+.belier-btn-primary:active {
+  transform: scale(0.98);
+}
+
+[JS]
+// Sem script necessário para o estado base.
+
+
+==================================================
+COMPONENTE 2: Status Outline Buttons
+==================================================
+Nome do componente: Botões de Categoria (Outline)
+Descrição do componente: Botões com borda contornada (outline) usados para diferentes categorias ou rótulos de status em tabelas e cards. Incluem ícones de marcação em ambas as pontas.
+
+--- VARIANTE 1: Success (Verde) ---
+Nome da variante: Success Outline
+Descrição da variante: Botão indicativo de sucesso ou adição, estilizado em tom verde sobre fundo escuro.
+
+[HTML]
+<button class="status-btn status-green">
+  <span class="icon">+</span>
+  <span>Text Content</span>
+  <span class="icon">+</span>
+</button>
+
+[CSS]
+.status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.2s;
+}
+.status-btn:hover {
+  opacity: 0.8;
+}
+.status-green {
+  background-color: #143e33;
+  color: #a7f3d0;
+  border-color: #059669;
+}
+
+[JS]
+// Sem script necessário para o estado principal.
+
+--- VARIANTE 2: Danger (Vermelho) ---
+Nome da variante: Danger Outline
+Descrição da variante: Botão indicativo de perigo, exclusão ou erro, detalhado em tom vermelho.
+
+[HTML]
+<button class="status-btn status-red">
+  <span class="icon">+</span>
+  <span>Text Content</span>
+  <span class="icon">+</span>
+</button>
+
+[CSS]
+/* Requer o CSS base .status-btn e .icon da Variante 1 */
+.status-red {
+  background-color: #451a1e;
+  color: #fca5a5;
+  border-color: #e11d48;
+}
+
+[JS]
+// Exemplo de alerta de exclusão ao clicar
+document.querySelectorAll('.status-red').forEach(btn => {
+  btn.addEventListener('click', () => {
+    confirm("Deseja realmente excluir este conteúdo?");
+  });
+});
+
+
+==================================================
+COMPONENTE 3: Inputs de Formulário
+==================================================
+Nome do componente: Formulário Input Padrão
+Descrição do componente: Campo de texto robusto para formulários, incluindo rótulo (label), indicação de campo obrigatório e estados customizáveis de validação.
+
+--- VARIANTE 1: Default com Ícone Lateral ---
+Nome da variante: Default Input (+ Icon)
+Descrição da variante: Campo de digitação em estado de descanso com ícone opcional à direita.
+
+[HTML]
+<div class="input-group">
+  <label>Input Label <span class="required">*</span></label>
+  <div class="input-wrapper">
+    <input type="text" placeholder="Placeholder" />
+    <span class="input-icon">+</span>
+  </div>
+</div>
+
+[CSS]
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.input-group label {
+  font-size: 14px;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.required {
+  color: #ef4444; /* Vermelho para asterisco */
+}
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-wrapper input {
+  width: 100%;
+  background-color: #1e252b;
+  border: 1px solid #334155;
+  color: white;
+  padding: 12px 40px 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+.input-wrapper input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+}
+.input-icon {
+  position: absolute;
+  right: 14px;
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+[JS]
+// Feedback de foco no wrapper geral
+const inputs = document.querySelectorAll('.input-wrapper input');
+inputs.forEach(input => {
+    input.addEventListener('focus', () => {
+        input.parentElement.style.opacity = '1';
+    });
+});
+
+--- VARIANTE 2: Estado de Erro (Error State) ---
+Nome da variante: Error Input
+Descrição da variante: Campo de texto alertando que a validação falhou, mudando sua borda para vermelho.
+
+[HTML]
+<div class="input-group has-error">
+  <label>Input Label <span class="required">*</span></label>
+  <div class="input-wrapper">
+    <input type="text" placeholder="Placeholder" />
+    <span class="input-icon error-icon">!</span>
+  </div>
+  <span class="error-message">Error Message</span>
+</div>
+
+[CSS]
+/* Incluir todas as regras da Variante 1 primeiro */
+.has-error input {
+  border-color: #ef4444 !important;
+}
+.error-icon {
+  color: #ef4444;
+}
+.error-message {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+[JS]
+// O estado de erro deve ser ativado baseado na validação de servidor/cliente.
+
+
+==================================================
+COMPONENTE 4: Navigation Tabs (Abas)
+==================================================
+Nome do componente: Top Navigation Tabs
+Descrição do componente: Abas de navegação horizontal com um sublinhado (underline) que marca a aba ativa. Utilizadas em topos de tela para dividir contextos.
+
+--- VARIANTE 1: Default (Inativo) ---
+Nome da variante: Default Tab
+Descrição da variante: Aba em descanso com sublinhado sutil escuro.
+
+[HTML]
+<button class="nav-tab">
+  <span class="icon">+</span>
+  <span class="tab-text">Example Text</span>
+  <span class="badge">1</span>
+</button>
+
+[CSS]
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid #334155;
+  padding: 12px 20px;
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-bottom-color 0.2s, color 0.2s;
+}
+.nav-tab:hover {
+  background-color: #1a2228;
+  border-bottom-color: #475569;
+}
+.badge {
+  background-color: #0ea5e9;
+  color: white;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+[JS]
+// Veja a Variante 2 para controle dinâmico
+
+--- VARIANTE 2: Active Tab ---
+Nome da variante: Active Tab
+Descrição da variante: Aba atualmente selecionada, recebendo forte highlight (brilho) azul na borda inferior.
+
+[HTML]
+<button class="nav-tab active">
+  <span class="icon">+</span>
+  <span class="tab-text">Example Text</span>
+  <span class="badge">1</span>
+</button>
+
+[CSS]
+/* Complemento da Variante 1 */
+.nav-tab.active {
+  color: white;
+  border-bottom-color: #0ea5e9;
+  font-weight: 600;
+}
+
+[JS]
+// Script simples para alternância de abas
+const tabs = document.querySelectorAll('.nav-tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    // Remove "active" de todas
+    tabs.forEach(t => t.classList.remove('active'));
+    // Adiciona na atual clicada
+    tab.classList.add('active');
+  });
+});
